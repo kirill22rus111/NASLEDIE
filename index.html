@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ЖК «Наследие» — Восьмая высотка Москвы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F2EC;
+    --bg-dark:#1A1A18;
+    --surface:#EDE9E1;
+    --gold:#C9A96E;
+    --ink:#1A1A18;
+    --ink-2:#6B6560;
+    --rule:#DDD9D0;
+    --rule-dark:#2A2825;
+    --muted-dark:#8A8278;
+    --ph:#2A2825;
+    --ph-text:#4A4540;
+    --serif:"Cormorant Garamond", "Times New Roman", serif;
+    --sans:"Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --maxw:1280px;
+    --pad:clamp(20px,4vw,64px);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    font-size:15px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button,input,select{font:inherit;color:inherit}
+
+  /* Selection */
+  ::selection{background:var(--gold);color:var(--ink)}
+
+  /* Cursor — system default */
+
+  /* Container */
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+  .wrap-narrow{max-width:960px;margin:0 auto;padding:0 var(--pad)}
+
+  /* ===== Nav ===== */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:var(--bg-dark);
+    border-bottom:.5px solid var(--rule-dark);
+    transition:box-shadow .35s ease, background .35s ease;
+  }
+  .nav.scrolled{box-shadow:0 8px 30px -18px rgba(0,0,0,.5)}
+  .nav-inner{
+    max-width:none;margin:0;padding:0 clamp(16px,2.4vw,32px) 0 clamp(12px,1.6vw,24px);
+    height:78px;display:flex;align-items:center;gap:clamp(20px,3vw,40px);
+  }
+  .nav-links{flex:1;justify-content:center}
+  .logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+  .logo .mark{width:36px;height:36px;flex:0 0 auto;display:block}
+  .logo .word{
+    font-family:var(--serif);font-weight:400;font-size:16px;
+    letter-spacing:.3em;color:var(--ink);line-height:1;
+    position:relative;padding-bottom:6px;
+  }
+  .nav .logo .word{color:var(--bg)}
+  .logo .word::after{
+    content:"";position:absolute;left:0;right:.3em;bottom:0;height:1px;background:var(--gold);
+  }
+  .nav-links{display:flex;gap:clamp(18px,2.4vw,32px);align-items:center}
+  .nav-links a{
+    font-family:var(--sans);font-weight:300;font-size:13px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--bg);
+    position:relative;padding:6px 0;
+    transition:color .25s ease;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);
+    transform:scaleX(0);transform-origin:left;transition:transform .35s ease;
+  }
+  .nav-links a:hover{color:var(--gold)}
+  .nav-links a:hover::after{transform:scaleX(1)}
+  .nav-cta{
+    font-family:var(--sans);font-weight:300;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold);background:transparent;
+    border:1px solid var(--gold);padding:13px 22px;
+    transition:background .3s ease,color .3s ease;
+  }
+  .nav-actions{display:flex;align-items:center;gap:12px}
+  .nav-btn{
+    font-family:var(--sans);font-weight:300;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    padding:13px 22px;border:1px solid;
+    transition:background .3s ease, color .3s ease, border-color .3s ease;
+    white-space:nowrap;line-height:1;
+  }
+  .nav-btn.ghost{color:var(--bg);border-color:rgba(245,242,236,.35);background:transparent}
+  .nav-btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .nav-btn.gold{color:var(--gold);border-color:var(--gold);background:transparent}
+  .nav-btn.gold:hover{background:var(--gold);color:var(--ink)}
+  .hamburger{display:none;background:none;border:0;padding:8px;}
+  .hamburger span{display:block;width:24px;height:1px;background:var(--bg);margin:6px 0;transition:transform .3s ease, opacity .3s ease}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;height:100vh;min-height:640px;
+    background:var(--ph);
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--bg);
+  }
+  .hero .ph-bg{
+    position:absolute;inset:0;
+    background:#000 url('images/hero-tower.png') center/cover no-repeat;
+  }
+  .hero .ph-tag{display:none}
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.45) 40%, rgba(0,0,0,.75) 100%),
+      radial-gradient(ellipse at center, rgba(0,0,0,.15) 0%, rgba(0,0,0,.5) 100%);
+  }
+  .hero-inner{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:1100px}
+  .hero .eyebrow{
+    font-family:var(--sans);font-weight:300;font-size:11px;
+    letter-spacing:.5em;color:var(--gold);text-transform:uppercase;
+    margin:0 0 28px;
+  }
+  .hero h1{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(64px,11vw,120px);
+    line-height:.95;letter-spacing:.04em;
+    margin:0 0 26px;color:var(--bg);
+  }
+  .hero .sub{
+    font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size:clamp(18px,2.2vw,22px);color:var(--gold);
+    margin:0 0 36px;
+  }
+  .hero .rule{width:60px;height:1px;background:var(--gold);margin:0 auto 30px}
+  .hero .meta{
+    font-family:var(--sans);font-weight:300;font-size:13px;
+    letter-spacing:.18em;color:var(--rule);text-transform:uppercase;
+  }
+  .scroll-cue{
+    position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+    z-index:3;color:var(--gold);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+  }
+  .scroll-cue svg{animation:bounce 2.2s ease-in-out infinite}
+  @keyframes bounce{
+    0%,100%{transform:translateY(0);opacity:.7}
+    50%{transform:translateY(8px);opacity:1}
+  }
+
+  /* Section base */
+  section{position:relative}
+  .section-pad{padding:clamp(90px,12vw,160px) 0}
+  .section-pad-sm{padding:clamp(70px,8vw,100px) 0}
+
+  /* fade-up */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease, transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  .reveal-delay-1{transition-delay:.08s}
+  .reveal-delay-2{transition-delay:.16s}
+  .reveal-delay-3{transition-delay:.24s}
+
+  /* ===== Stats ===== */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .stat{
+    text-align:center;padding:48px 18px;
+    border-right:1px solid var(--rule);
+  }
+  .stat:last-child{border-right:0}
+  .stat .num{
+    font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,52px);
+    color:var(--ink);line-height:1;letter-spacing:.01em;
+  }
+  .stat .num .unit{font-size:.55em;color:var(--ink-2);margin-left:.15em;letter-spacing:.04em}
+  .stat .lab{
+    margin-top:18px;font-family:var(--sans);font-weight:300;font-size:12px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);
+  }
+
+  /* ===== Philosophy ===== */
+  .philo{display:grid;grid-template-columns:40% 1fr;gap:clamp(40px,8vw,120px)}
+  .philo .quote{
+    font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size:clamp(28px,3vw,38px);line-height:1.25;color:var(--ink);
+    position:relative;padding-left:28px;
+    text-wrap:pretty;
+  }
+  .philo .quote::before{
+    content:"";position:absolute;left:0;top:8px;width:2px;height:60px;background:var(--gold);
+  }
+  .philo .body p{
+    font-size:16px;line-height:1.9;color:var(--ink);margin:0 0 22px;
+    text-wrap:pretty;
+  }
+  .philo .body p:last-child{margin-bottom:0}
+
+  /* ===== Full image band ===== */
+  .imageband{
+    height:70vh;min-height:420px;background:var(--bg-dark);position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;color:var(--bg);
+  }
+  .imageband .ph-bg{
+    position:absolute;inset:0;
+    background:#000 url('images/facade.png') center/cover no-repeat;
+  }
+  .imageband .ph-tag{display:none}
+  .imageband::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.45) 40%, rgba(0,0,0,.75) 100%),
+      radial-gradient(ellipse at center, rgba(0,0,0,.15) 0%, rgba(0,0,0,.5) 100%);
+  }
+  .imageband .quote{z-index:2}
+  .imageband .quote{
+    position:relative;z-index:2;
+    font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size:clamp(22px,2.4vw,32px);color:var(--bg);
+    text-align:center;max-width:780px;padding:0 24px;line-height:1.4;
+  }
+
+  /* ===== Pillars ===== */
+  .pillars-wrap{background:var(--surface)}
+  .section-title{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(30px,3.6vw,44px);color:var(--ink);
+    text-align:center;margin:0 0 14px;letter-spacing:.01em;
+  }
+  .section-sub{
+    font-family:var(--sans);font-weight:300;font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ink-2);text-align:center;margin:0 0 64px;
+  }
+  .pillars{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,56px);margin-top:24px;
+  }
+  .pillar .no{
+    font-family:var(--serif);font-style:italic;font-weight:400;font-size:48px;
+    color:var(--gold);line-height:1;margin-bottom:22px;letter-spacing:.02em;
+  }
+  .pillar h3{
+    font-family:var(--sans);font-weight:500;font-size:14px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin:0 0 18px;
+  }
+  .pillar p{
+    font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.8;color:var(--ink-2);margin:0;
+    text-wrap:pretty;
+  }
+
+  /* ===== Residences ===== */
+  .res-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+  .res-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.5vw,52px);margin:0;letter-spacing:.01em}
+  .res-head .meta{font-family:var(--sans);font-weight:300;font-size:14px;color:var(--ink-2);letter-spacing:.04em}
+  .res-row{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 40px;align-items:center;
+    gap:24px;padding:30px 4px;border-bottom:1px solid var(--rule);
+    cursor:pointer;transition:background .35s ease, padding .35s ease;
+  }
+  .res-row:first-of-type{border-top:1px solid var(--rule)}
+  .res-row .type{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2vw,24px);color:var(--ink)}
+  .res-row .area, .res-row .price{font-family:var(--sans);font-weight:300;font-size:14px;color:var(--ink-2);letter-spacing:.04em}
+  .res-row .arrow{
+    color:var(--gold);font-size:22px;justify-self:end;
+    transition:transform .35s ease;
+  }
+  .res-row:hover{background:var(--surface);padding-left:18px;padding-right:18px}
+  .res-row:hover .arrow{transform:translateX(6px)}
+  .res-cta{text-align:center;margin-top:56px}
+
+  .btn-outline{
+    font-family:var(--sans);font-weight:300;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink);background:transparent;border:1px solid var(--ink);
+    padding:16px 32px;transition:background .3s ease, color .3s ease;
+  }
+  .btn-outline:hover{background:var(--ink);color:var(--bg)}
+
+  .btn-solid{
+    font-family:var(--sans);font-weight:300;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--bg);background:var(--ink);border:1px solid var(--ink);
+    padding:18px 40px;transition:background .3s ease, color .3s ease, border-color .3s ease;
+    width:100%;
+  }
+  .btn-solid:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+  /* ===== Amenities (dark) ===== */
+  .amen-wrap{background:var(--bg-dark);color:var(--bg)}
+  .amen-wrap .section-title{color:var(--bg)}
+  .amen-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(36px,5vw,72px) clamp(28px,4vw,56px);
+    margin-top:56px;
+  }
+  .amen .no{
+    font-family:var(--serif);font-style:italic;font-weight:400;font-size:32px;
+    color:var(--gold);line-height:1;margin-bottom:18px;
+  }
+  .amen h3{
+    font-family:var(--sans);font-weight:500;font-size:13px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--bg);margin:0 0 12px;
+  }
+  .amen p{
+    font-family:var(--sans);font-weight:300;font-size:13px;line-height:1.7;color:var(--muted-dark);margin:0;
+    text-wrap:pretty;
+  }
+
+  /* ===== Location ===== */
+  .loc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,96px);align-items:center}
+  .loc h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.5vw,52px);margin:0 0 28px;letter-spacing:.01em}
+  .loc p{font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.85;color:var(--ink-2);margin:0 0 22px;text-wrap:pretty}
+  .loc-facts{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .loc-facts .f{padding:24px 12px;border-right:1px solid var(--rule)}
+  .loc-facts .f:last-child{border-right:0}
+  .loc-facts .v{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--ink);line-height:1}
+  .loc-facts .k{margin-top:10px;font-family:var(--sans);font-weight:300;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+  .map{
+    background:var(--surface);aspect-ratio:1/1;width:100%;position:relative;overflow:hidden;
+    border:1px solid var(--rule);
+  }
+  .map iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(.35) contrast(.95)}
+
+  /* ===== Arrival (lobby + parking) ===== */
+  .arr-wrap{background:var(--surface)}
+  .arrival{display:flex;flex-direction:column;gap:clamp(80px,10vw,140px);margin-top:64px}
+  .arr-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,96px);align-items:center}
+  .arr-row.reverse .arr-media{order:2}
+  .arr-media{position:relative;aspect-ratio:4/5;background:var(--ph);overflow:hidden}
+  .arr-media.lobby{
+    background:#000 url('images/lobby.jpg') center/cover no-repeat;
+  }
+  .arr-media.lobby::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.1) 50%, rgba(0,0,0,.4) 100%);
+  }
+  .arr-media.parking{background:#000 url('images/parking.jpg') center/cover no-repeat}
+  .arr-media.parking::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,.1) 50%, rgba(0,0,0,.45) 100%);
+  }
+  .arr-media .tag{
+    position:absolute;left:20px;top:20px;
+    font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:rgba(245,242,236,.45);text-transform:uppercase;
+  }
+  .arr-media .badge{
+    position:absolute;left:24px;bottom:22px;z-index:2;
+    font-family:var(--serif);font-style:italic;font-weight:400;font-size:42px;color:var(--gold);line-height:1;
+    text-shadow:0 2px 12px rgba(0,0,0,.5);
+  }
+  .arr-content .eyebrow{
+    font-family:var(--sans);font-weight:400;font-size:11px;
+    letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
+    margin:0 0 22px;display:flex;align-items:center;gap:14px;
+  }
+  .arr-content .eyebrow::before{content:"";width:32px;height:1px;background:var(--gold)}
+  .arr-content h3{
+    font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,44px);
+    margin:0 0 22px;letter-spacing:.01em;color:var(--ink);line-height:1.1;
+  }
+  .arr-content p{
+    font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.85;color:var(--ink-2);
+    margin:0 0 18px;text-wrap:pretty;
+  }
+  .arr-list{margin-top:32px;border-top:1px solid var(--rule)}
+  .arr-list dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0}
+  .arr-list .row{display:contents}
+  .arr-list dt, .arr-list dd{padding:14px 0;border-bottom:1px solid var(--rule);margin:0}
+  .arr-list dt{
+    font-family:var(--sans);font-weight:300;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);
+    padding-right:24px;
+  }
+  .arr-list dd{
+    font-family:var(--serif);font-weight:400;font-size:18px;color:var(--ink);text-align:right;
+  }
+
+  /* ===== Form ===== */
+  .form-wrap{background:var(--surface)}
+  .form-card{max-width:640px;margin:0 auto;padding:0 var(--pad);text-align:center}
+  .form-card h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,42px);margin:0 0 16px;letter-spacing:.01em;white-space:nowrap}
+  .form-card .lead{font-family:var(--sans);font-weight:300;font-size:14px;color:var(--ink-2);margin:0 0 48px;line-height:1.7}
+  form{display:flex;flex-direction:column;gap:8px;text-align:left}
+  .field{position:relative;margin-bottom:18px}
+  .field label{
+    display:block;font-family:var(--sans);font-weight:300;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-2);margin-bottom:8px;
+  }
+  .field input, .field select{
+    width:100%;background:transparent;border:0;border-bottom:1px solid var(--rule);
+    padding:10px 0 14px;font-size:15px;color:var(--ink);
+    transition:border-color .3s ease;
+    border-radius:0;
+    appearance:none;-webkit-appearance:none;
+  }
+  .field select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 16px) calc(50% - 2px),calc(100% - 10px) calc(50% - 2px);background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+  .field input:focus, .field select:focus{outline:none;border-color:var(--gold)}
+  .submit-row{margin-top:30px}
+  .disclaimer{
+    font-family:var(--sans);font-weight:300;font-size:11px;color:var(--ink-2);
+    margin-top:22px;line-height:1.6;text-align:center;
+  }
+  .thanks{
+    text-align:center;padding:40px 0;
+    font-family:var(--serif);font-style:italic;font-weight:300;font-size:24px;color:var(--ink);
+    opacity:0;transform:translateY(10px);transition:all .6s ease;
+  }
+  .thanks.in{opacity:1;transform:none}
+
+  /* ===== Footer ===== */
+  footer{background:var(--bg-dark);color:var(--bg);padding:70px 0 30px}
+  .footer-top{
+    display:grid;grid-template-columns:1fr 2fr 1fr;gap:40px;align-items:center;
+    padding-bottom:50px;border-bottom:1px solid var(--rule-dark);
+  }
+  .footer-top .logo .word{color:var(--bg)}
+  .footer-nav{display:flex;justify-content:center;gap:34px;flex-wrap:wrap}
+  .footer-nav a{
+    font-family:var(--sans);font-weight:300;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted-dark);transition:color .25s ease;
+  }
+  .footer-nav a:hover{color:var(--gold)}
+  .footer-contact{text-align:right;display:flex;flex-direction:column;gap:8px}
+  .footer-contact a{font-family:var(--sans);font-weight:300;font-size:14px;color:var(--bg);transition:color .25s ease}
+  .footer-contact a.muted{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-dark)}
+  .footer-contact a:hover{color:var(--gold)}
+  .footer-bot{
+    margin-top:28px;display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--sans);font-weight:300;font-size:11px;letter-spacing:.12em;color:var(--muted-dark);text-transform:uppercase;
+    flex-wrap:wrap;gap:16px;
+  }
+  .footer-bot a{color:var(--muted-dark);transition:color .25s ease}
+  .footer-bot a:hover{color:var(--gold)}
+  .footer-bot .links{display:flex;gap:24px;flex-wrap:wrap}
+
+  /* ===== Mobile menu panel ===== */
+  .mob{
+    position:fixed;inset:78px 0 0 0;background:var(--bg);z-index:40;
+    transform:translateY(-12px);opacity:0;pointer-events:none;
+    transition:transform .35s ease, opacity .35s ease;
+    padding:40px var(--pad);
+  }
+  .mob.open{transform:none;opacity:1;pointer-events:auto}
+  .mob nav{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--rule)}
+  .mob nav a{
+    padding:22px 0;border-bottom:1px solid var(--rule);
+    font-family:var(--sans);font-weight:300;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+  }
+  .mob .nav-cta{margin-top:30px;display:inline-block}
+
+  /* ===== Responsive ===== */
+  @media (max-width:980px){
+    .philo{grid-template-columns:1fr;gap:36px}
+    .pillars{grid-template-columns:1fr;gap:48px}
+    .amen-grid{grid-template-columns:repeat(2,1fr)}
+    .loc{grid-template-columns:1fr;gap:48px}
+    .arr-row{grid-template-columns:1fr;gap:36px}
+    .arr-row.reverse .arr-media{order:0}
+    .arr-media{aspect-ratio:5/4}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat{border-bottom:1px solid var(--rule)}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(3),.stat:nth-child(4){border-bottom:0}
+    .res-row{grid-template-columns:1fr 1fr 30px;gap:14px}
+    .res-row .price{display:none}
+    .footer-top{grid-template-columns:1fr;text-align:center;gap:30px}
+    .footer-contact{text-align:center;align-items:center}
+  }
+  @media (max-width:1024px){
+    .hamburger{display:block}
+    .nav-actions, .nav-links{display:none}
+  }
+  @media (max-width:768px){
+    .amen-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    .stat{border-right:0;border-bottom:1px solid var(--rule)}
+    .stat:last-child{border-bottom:0}
+    .loc-facts{grid-template-columns:1fr}
+    .loc-facts .f{border-right:0;border-bottom:1px solid var(--rule)}
+    .loc-facts .f:last-child{border-bottom:0}
+    .footer-bot{justify-content:center;text-align:center;flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Navigation ===== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo" aria-label="Наследие">
+      <img class="mark" src="images/logo-mark.png" alt="" />
+      <span class="word">НАСЛЕДИЕ</span>
+    </a>
+    <nav class="nav-links" aria-label="Разделы">
+      <a href="#residences">Резиденции</a>
+      <a href="#amenities">Инфраструктура</a>
+      <a href="#location">Расположение</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <nav class="nav-actions" aria-label="Действия">
+      <a href="#about" class="nav-btn ghost">О проекте</a>
+      <a href="#contact" class="nav-btn gold">Получить презентацию</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mob" id="mob">
+  <nav aria-label="Мобильная навигация">
+    <a href="#about">О проекте</a>
+    <a href="#residences">Резиденции</a>
+    <a href="#amenities">Инфраструктура</a>
+    <a href="#location">Расположение</a>
+    <a href="#contact">Контакт</a>
+  </nav>
+  <a href="#contact" class="nav-cta">Получить презентацию</a>
+</div>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="ph-bg" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">МОСКВА·2032</p>
+    <h1>НАСЛЕДИЕ</h1>
+    <p class="sub">Восьмой раз за всю историю.</p>
+    <div class="rule"></div>
+    <p class="meta">1 740 резиденций</p>
+  </div>
+  <a href="#stats" class="scroll-cue" aria-label="Прокрутить вниз">
+    <span>Листать</span>
+    <svg width="14" height="22" viewBox="0 0 14 22" fill="none" aria-hidden="true">
+      <line x1="7" y1="0" x2="7" y2="18" stroke="#C9A96E" stroke-width="1"/>
+      <polyline points="1,13 7,20 13,13" stroke="#C9A96E" stroke-width="1" fill="none"/>
+    </svg>
+  </a>
+</section>
+
+<!-- ===== Stats ===== -->
+<section class="section-pad-sm" id="stats">
+  <div class="wrap-narrow">
+    <div class="stats reveal">
+      <div class="stat">
+        <div class="num"><span class="count" data-target="1740" data-format="space">0</span></div>
+        <div class="lab">Резиденций</div>
+      </div>
+      <div class="stat">
+        <div class="num"><span class="count" data-target="220">0</span><span class="unit">м</span></div>
+        <div class="lab">Высота башни</div>
+      </div>
+      <div class="stat">
+        <div class="num"><span class="count" data-target="20.6" data-decimals="1">0</span><span class="unit">га</span></div>
+        <div class="lab">Территория</div>
+      </div>
+      <div class="stat">
+        <div class="num"><span>55</span></div>
+        <div class="lab">Этажей</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Philosophy ===== -->
+<section class="section-pad" id="about" style="border-top:1px solid var(--rule)">
+  <div class="wrap">
+    <div class="philo">
+      <div class="quote reveal" style="font-size: 55px">Ваше наследие начинается здесь.</div>
+      <div class="body reveal reveal-delay-1">
+        <p>В середине прошлого века семь башен задали Москве силуэт, по которому её узнают сегодня. Они строились для вечности — и стали ею. «Наследие» принимает эстафету не как реплика, а как продолжение начатого разговора с городом.</p>
+        <p>Восьмая высота — не цитата из прошлого. Это монументальная доминанта новой эпохи: каменная вертикаль с симметричными крыльями, видная с любой точки центра. Точка отсчёта в силуэте Москвы следующих десятилетий.</p>
+        <p>Такую недвижимость выбирают не для себя — для тех, кто придёт после. Адрес, который не нужно менять. Площадь, которую не нужно делить. Архитектура, которую не сносят.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Image band ===== -->
+<section class="imageband">
+  <div class="ph-bg" aria-hidden="true"></div>
+  <p class="quote reveal" style="font-size: 31px">«Недвижимость покупают на годы. Наследие - на поколения»</p>
+</section>
+
+<!-- ===== Pillars ===== -->
+<section class="pillars-wrap section-pad" id="pillars">
+  <div class="wrap">
+    <h2 class="section-title reveal">Три принципа</h2>
+    <p class="section-sub reveal reveal-delay-1">Что мы наследуем · что строим · что передаём</p>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="no">Первый</div>
+        <h3>Преемственность</h3>
+        <p>Семь сестёр — это история. «Наследие» — восьмая глава. Архитектурный ампир не как цитата, а как живая традиция, продолжающаяся в материалах, пропорциях и ремесле.</p>
+      </div>
+      <div class="pillar reveal reveal-delay-1">
+        <div class="no">Второй</div>
+        <h3>Монументальность</h3>
+        <p>50 этажей, шпиль, симметричные крылья. Здание, которое видно с любой точки города — и которое сложно забыть. Силуэт, который входит в коллективную память Москвы.</p>
+      </div>
+      <div class="pillar reveal reveal-delay-2">
+        <div class="no">Третий</div>
+        <h3>Достоинство</h3>
+        <p>Приватность, масштаб, инфраструктура для тех, кто привык к лучшему — не как привилегия, а как норма. Без объяснений, без преамбул, без лишних слов.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Residences ===== -->
+<section class="section-pad" id="residences">
+  <div class="wrap">
+    <div class="res-head reveal">
+      <h2>Резиденции</h2>
+      <span class="meta">1 740 квартир&nbsp;&nbsp;·&nbsp;&nbsp;Средняя площадь 95 м²</span>
+    </div>
+    <div class="res-list reveal reveal-delay-1">
+      <a class="res-row" href="#contact">
+        <span class="type">Студии и апартаменты</span>
+        <span class="area">50 – 65 м²</span>
+        <span class="price">по запросу</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="res-row" href="#contact">
+        <span class="type">Двухкомнатные</span>
+        <span class="area">70 – 100 м²</span>
+        <span class="price">по запросу</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="res-row" href="#contact">
+        <span class="type">Трёхкомнатные</span>
+        <span class="area">105 – 150 м²</span>
+        <span class="price">по запросу</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="res-row" href="#contact">
+        <span class="type">Четырёхкомнатные</span>
+        <span class="area">150 – 230 м²</span>
+        <span class="price">по запросу</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="res-row" href="#contact">
+        <span class="type">Пятикомнатные</span>
+        <span class="area">230 – 280 м²</span>
+        <span class="price">по запросу</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="res-row" href="#contact">
+        <span class="type">Сити-хаусы</span>
+        <span class="area">130 – 220 м²</span>
+        <span class="price">по запросу</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="res-row" href="#contact">
+        <span class="type">Пентхаусы</span>
+        <span class="area">250 – 600 м²</span>
+        <span class="price">по запросу</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="res-cta reveal reveal-delay-2">
+      <a href="#contact" class="btn-outline">ЗАПРОСИТЬ ИНФОРМАЦИЮ</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Arrival ===== -->
+<section class="arr-wrap section-pad" id="arrival">
+  <div class="wrap">
+    <h2 class="section-title reveal">Сценарий прибытия</h2>
+    <p class="section-sub reveal reveal-delay-1">Лобби и паркинг · продолжение резиденции за её пределами</p>
+    <div class="arrival">
+
+      <div class="arr-row reveal">
+        <div class="arr-media lobby">
+          <span class="badge">I.</span>
+        </div>
+        <div class="arr-content">
+          <p class="eyebrow" style="font-size: 25px">Лобби</p>
+          <h3>Двусветный зал, мрамор, бронза</h3>
+          <p>Высота 9 метров, натуральный камень в полах и стенах, бронзовая фурнитура и встроенный свет, рассчитанный на вечернее прибытие. Стойка консьержа дежурит круглосуточно — приём гостей, доставка, ключи, бронирования сервисов резиденции.</p>
+          <p>Отдельные лифтовые холлы для каждой секции, биометрический доступ, шумоизолированные двери — между улицей и квартирой нет ни одного случайного звука.</p>
+          <div class="arr-list">
+            <dl>
+              <div class="row"><dt>Высота лобби</dt><dd>9 м</dd></div>
+              <div class="row"><dt>Консьерж-сервис</dt><dd>24 / 7</dd></div>
+              <div class="row"><dt>Лифтовых холлов</dt><dd>6</dd></div>
+              <div class="row"><dt>Материалы</dt><dd>мрамор, бронза, дуб</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="arr-row reverse reveal">
+        <div class="arr-media parking">
+          <span class="badge">II.</span>
+        </div>
+        <div class="arr-content">
+          <p class="eyebrow" style="font-size: 25px">Паркинг</p>
+          <h3>Подземный, в трёх уровнях, с прямым лифтом</h3>
+          <p>Более 3 000 машино-мест на трёх подземных этажах, индивидуальные кладовые, мойка и сервисная зона. Лифт довозит из паркинга непосредственно к двери резиденции — без выхода в общий вестибюль.</p>
+          <p>Зарядные станции для электромобилей, выделенные места для гостей и зона приёма доставок. Въезд — через автоматические ворота с распознаванием номера.</p>
+          <div class="arr-list">
+            <dl>
+              <div class="row"><dt>Машино-мест</dt><dd>3 640</dd></div>
+              <div class="row"><dt>Уровней</dt><dd>3</dd></div>
+              <div class="row"><dt>Зарядки EV</dt><dd>120 постов</dd></div>
+              <div class="row"><dt>Доступ</dt><dd>прямой лифт в резиденцию</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== Amenities ===== -->
+<section class="amen-wrap section-pad" id="amenities">
+  <div class="wrap">
+    <h2 class="section-title reveal">Для жизни на высоте</h2>
+    <div class="amen-grid">
+      <div class="amen reveal"><div class="no">1</div><h3>ДЕТСКИЕ САДЫ И ШКОЛЫ</h3><p>Билингвальный детский сад на территории и партнёрская школа полного дня в шаговой доступности.</p></div>
+      <div class="amen reveal reveal-delay-1"><div class="no">2</div><h3>Бассейн и СПА</h3><p>25-метровая чаша, хаммам, термальная зона и комнаты отдыха в нижних уровнях башни.</p></div>
+      <div class="amen reveal reveal-delay-2"><div class="no">3</div><h3>ФИТНЕС-ЗАЛ "WORLD CLASS"</h3><p>Силовая, кардио, студии групповых программ и персональные тренировки по записи.</p></div>
+      <div class="amen reveal"><div class="no">4</div><h3>Закрытый двор-парк 20 га</h3><p>Ландшафтный парк по периметру, выделенные прогулочные маршруты, площадки для детей.</p></div>
+      <div class="amen reveal reveal-delay-1"><div class="no">5</div><h3>Сигарный клуб</h3><p>Лаунж с библиотекой, винным погребом и приватными комнатами на верхних уровнях стилобата.</p></div>
+      <div class="amen reveal reveal-delay-2"><div class="no">6</div><h3>РЕСТОРАНЫ ОТ "NOVIKOV GROUP" </h3><p>Авторские концепции, лобби-бар и room-service от ресторанной группы №1 в Москве — на территории резиденций.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Location ===== -->
+<section class="section-pad" id="location">
+  <div class="wrap">
+    <div class="loc">
+      <div class="reveal">
+        <h2>Расположение</h2>
+        <p>Москва, в шаге от исторического центра, в стороне от его шума. Башня встроена в сложившуюся ткань города, но огорожена закрытым парком — приватность сохраняется, не отрезая от ритма столицы.</p>
+        <p>Транспорт — две станции метро в пешей доступности, выезды на ключевые магистрали без переездов через центр. Сервис и культура — Третьяковская галерея, Большой театр, Кремль в пределах 15 минут.</p>
+        <div class="loc-facts">
+          <div class="f"><div class="v">15 мин</div><div class="k">до центра</div></div>
+          <div class="f"><div class="v">2 станции</div><div class="k">метро рядом</div></div>
+          <div class="f"><div class="v">Безопасность</div><div class="k">закрытая территория</div></div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="map" aria-label="Карта расположения">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?ll=37.630156%2C55.794309&z=15&pt=37.630156%2C55.794309%2Cpm2rdm"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allow="geolocation"
+            title="ЖК Наследие на яндекс-картах"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Form ===== -->
+<section class="form-wrap section-pad" id="contact">
+  <div class="form-card reveal">
+    <h2>Записаться на презентацию</h2>
+    <p class="lead">Презентация проекта, квартирография и подбор резиденций — по запросу. Мы свяжемся с вами в течение рабочего дня.</p>
+    <form id="leadForm" novalidate>
+      <div class="field">
+        <label for="name">Имя</label>
+        <input id="name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="phone">Телефон</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+7" />
+      </div>
+      <div class="field">
+        <label for="kind">Тип резиденции</label>
+        <select id="kind" name="kind">
+          <option>Студия / апартамент</option>
+          <option>Двухкомнатная</option>
+          <option>Трёхкомнатная</option>
+          <option>Пентхаус</option>
+        </select>
+      </div>
+      <div class="submit-row">
+        <button type="submit" class="btn-solid">Отправить</button>
+      </div>
+      <p class="disclaimer">Нажимая «Отправить», вы соглашаетесь с обработкой персональных данных в соответствии с политикой конфиденциальности.</p>
+    </form>
+    <div class="thanks" id="thanks">Спасибо — мы свяжемся с вами.</div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <a href="#top" class="logo" aria-label="Наследие">
+        <img class="mark" src="images/logo-mark.png" alt="" />
+        <span class="word">НАСЛЕДИЕ</span>
+      </a>
+      <nav class="footer-nav" aria-label="Подвал">
+        <a href="#about">О проекте</a>
+        <a href="#residences">Резиденции</a>
+        <a href="#arrival">Прибытие</a>
+        <a href="#amenities">Инфраструктура</a>
+        <a href="#location">Расположение</a>
+        <a href="#contact">Контакт</a>
+      </nav>
+      <div class="footer-contact">
+        <a href="tel:+74950000000">+7 495 000 00 00</a>
+        <a href="https://t.me/" class="muted">Telegram</a>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <span>© 2026 ЖК «НАСЛЕДИЕ»</span>
+      <div class="links">
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Проектная декларация</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== Nav scroll shadow =====
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    if (window.scrollY > 80) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // ===== Mobile menu =====
+  const ham = document.getElementById('hamburger');
+  const mob = document.getElementById('mob');
+  ham.addEventListener('click', () => {
+    const open = mob.classList.toggle('open');
+    ham.classList.toggle('open', open);
+    ham.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mob.classList.remove('open'); ham.classList.remove('open'); document.body.style.overflow='';
+  }));
+
+  // ===== Reveal on scroll =====
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ===== Counters =====
+  const formatNum = (n, decimals, useSpace) => {
+    let s;
+    if (decimals && decimals > 0) {
+      s = n.toFixed(decimals).replace('.', ',');
+    } else {
+      s = Math.round(n).toString();
+    }
+    if (useSpace) {
+      // group thousands with space
+      const parts = s.split(',');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      s = parts.join(',');
+    }
+    return s;
+  };
+  const animateCount = (el) => {
+    const target = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const useSpace = el.dataset.format === 'space';
+    const dur = 1600;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      // easeOutCubic
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = formatNum(target * eased, decimals, useSpace);
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = formatNum(target, decimals, useSpace);
+    };
+    requestAnimationFrame(tick);
+  };
+  const countIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCount(e.target);
+        countIo.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.5});
+  document.querySelectorAll('.count').forEach(el => countIo.observe(el));
+
+  // ===== Form =====
+  const form = document.getElementById('leadForm');
+  const thanks = document.getElementById('thanks');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    form.style.transition = 'opacity .4s ease, transform .4s ease';
+    form.style.opacity = '0';
+    form.style.transform = 'translateY(-8px)';
+    setTimeout(() => {
+      form.style.display = 'none';
+      thanks.classList.add('in');
+    }, 400);
+  });
+
+  // ===== Custom cursor =====
+  // (removed — using system default)
+</script>
+</body>
+</html>
